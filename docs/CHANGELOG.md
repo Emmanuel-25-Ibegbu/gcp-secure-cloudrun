@@ -136,3 +136,13 @@ Every change: what was done, why, and how to undo it.
   - docs/CHANGELOG.md
 - Why: Keeps the Terraform inputs and outputs table in sync with the code.
 - Undo: Delete the terraform-docs step in the workflow file, or set git-push to false.
+
+## 2026-12-18 23:24 | audit: baseline security review and before evidence
+- Files changed:
+  - docs/findings.md
+  - docs/runbook.md
+  - scripts/checkpoints.txt
+  - scripts/security-audit.sh
+  - evidence/
+- Why: Record the insecure starting state as proof for the review
+- Undo: Phase 13 removes ci-deployer, its key, core-api, the Editor grant on the default compute account, and the default network. Delete evidence/before and the before screenshots to remove the files.

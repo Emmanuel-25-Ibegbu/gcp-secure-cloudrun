@@ -1,7 +1,7 @@
 # Ready answers for ./scripts/checkpoint.sh <step>
 # Format: step|commit message|why|how to undo
 02-setup|chore: repo layout, gitignore, changelog, helper scripts|Track every change in Git with a change note from day one|Delete the added files. No cloud change.
-03-audit|audit: baseline security review and before evidence|Record the insecure starting state as proof for the bank review|Phase 13 removes legacy-deployer, its key, legacy-api, and the default network. Delete evidence/before to remove the files.
+03-audit|audit: baseline security review and before evidence|Record the insecure starting state as proof for the review|Phase 13 removes ci-deployer, its key, core-api, the Editor grant on the default compute account, and the default network. Delete evidence/before and the before screenshots to remove the files.
 04-foundation|feat(terraform): state backend, providers, enabled APIs|Infrastructure is code, reviewed and repeatable|Run terraform destroy. Delete the state bucket with gcloud storage rm -r gs://PROJECT_ID-tfstate. APIs stay on by design.
 05-network|feat(network): custom VPC, subnet with flow logs, deny-by-default firewall|Network isolation and traffic evidence for the review|Remove network.tf and firewall.tf, then run ./scripts/tf.sh 05-network-undo
 06-iam|feat(iam): per-job service accounts and keyless GitHub login (WIF)|Least privilege, no service-account keys, keyless CI/CD|Remove iam.tf and wif.tf, then run ./scripts/tf.sh 06-iam-undo. A deleted pool ID cannot be reused for 30 days.

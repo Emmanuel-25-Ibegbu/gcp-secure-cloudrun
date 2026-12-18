@@ -6,11 +6,8 @@ PROJECT_ID="${1:?project id}"
 REGION="${2:?region}"
 OUT="${3:?output dir}"
 mkdir -p "$OUT"
+gcloud() { command gcloud "$@" | tr -d "\r"; }
 
-# On Windows, Git Bash must use gcloud.cmd (the plain gcloud needs a separate Python)
-if command -v gcloud.cmd >/dev/null 2>&1; then
-  gcloud() { gcloud.cmd "$@"; }
-fi
 
 echo "Audit of $PROJECT_ID at $(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$OUT/00-run-info.txt"
 
@@ -20,7 +17,7 @@ gcloud compute firewall-rules list --project "$PROJECT_ID" \
   --format="table(name,network,direction,priority,sourceRanges.list(),allowed[].map().firewall_rule().list(),denied[].map().firewall_rule().list(),disabled)" \
   > "$OUT/02-firewall-rules.txt"
 gcloud compute firewall-rules list --project "$PROJECT_ID" \
-  --filter="direction=INGRESS AND sourceRanges:0.0.0.0/0 AND allowed:*" \
+  --filter="direction=INGRESS AND sourceRanges.list():0.0.0.0/0" \
   --format="table(name,network,allowed[].map().firewall_rule().list())" \
   > "$OUT/03-open-ingress-rules.txt"
 

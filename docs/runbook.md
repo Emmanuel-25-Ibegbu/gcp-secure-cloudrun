@@ -34,3 +34,10 @@ Edit terraform/ in VS Code, then in Git Bash run ./scripts/tf.sh with a short st
 
 ## Give a teammate access
 Grant roles to named people or Google groups. Never create a service-account key. Never grant Owner or Editor to a service account.
+
+## Troubleshooting: gcloud in Git Bash on Windows
+Three problems came up when running scripts/security-audit.sh on Windows. Each one is fixed in the script.
+
+1. Error: 'C:\Users\...\Google\Cloud' is not recognized. Cause: calling gcloud.cmd when the SDK folder name has a space (Cloud SDK) and an argument also has spaces. Windows strips the wrong quotes. Fix: call plain gcloud and set CLOUDSDK_PYTHON in ~/.bashrc to the Python bundled with the SDK.
+2. Error: Invalid list filter expression. Cause: gcloud turns the filter into an API query, and the API rejects it for list fields like sourceRanges. Fix: write the field as sourceRanges.list() so gcloud filters on the local machine.
+3. Error: INVALID_ARGUMENT: Unknown error in a loop. Cause: gcloud output on Windows ends each line with a hidden \r, so the next command gets a bad value. Check with cat -A and look for ^M. Fix: pipe gcloud output through tr -d "\r".
