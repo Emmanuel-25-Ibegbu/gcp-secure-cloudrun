@@ -146,3 +146,24 @@ Every change: what was done, why, and how to undo it.
   - evidence/
 - Why: Record the insecure starting state as proof for the review
 - Undo: Phase 13 removes ci-deployer, its key, core-api, the Editor grant on the default compute account, and the default network. Delete evidence/before and the before screenshots to remove the files.
+
+## 2026-12-19 17:37 | feat(terraform): state backend, providers, enabled APIs
+- Files changed:
+  - scripts/checkpoints.txt
+  - terraform/cloudrun.tf
+  - terraform/firewall.tf
+  - terraform/iam.tf
+  - terraform/logging.tf
+  - terraform/monitoring.tf
+  - terraform/network.tf
+  - terraform/org-policy.tf
+  - terraform/outputs.tf
+  - terraform/registry.tf
+  - terraform/secrets.tf
+  - terraform/storage.tf
+  - terraform/wif.tf
+  - evidence/plans/
+  - evidence/screenshots/state-bucket.png
+  - terraform/staged/
+- Why: Infrastructure is code, reviewed and repeatable
+- Undo: Run terraform destroy. Delete the state bucket with gcloud storage rm -r gs://secure-api-lab-30797-tfstate. APIs stay on by design.

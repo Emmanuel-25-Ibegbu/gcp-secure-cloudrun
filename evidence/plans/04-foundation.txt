@@ -1,0 +1,107 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # google_project_service.apis["artifactregistry.googleapis.com"] will be created
+  + resource "google_project_service" "apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "secure-api-lab-30797"
+      + service            = "artifactregistry.googleapis.com"
+    }
+
+  # google_project_service.apis["cloudresourcemanager.googleapis.com"] will be created
+  + resource "google_project_service" "apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "secure-api-lab-30797"
+      + service            = "cloudresourcemanager.googleapis.com"
+    }
+
+  # google_project_service.apis["compute.googleapis.com"] will be created
+  + resource "google_project_service" "apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "secure-api-lab-30797"
+      + service            = "compute.googleapis.com"
+    }
+
+  # google_project_service.apis["iam.googleapis.com"] will be created
+  + resource "google_project_service" "apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "secure-api-lab-30797"
+      + service            = "iam.googleapis.com"
+    }
+
+  # google_project_service.apis["iamcredentials.googleapis.com"] will be created
+  + resource "google_project_service" "apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "secure-api-lab-30797"
+      + service            = "iamcredentials.googleapis.com"
+    }
+
+  # google_project_service.apis["logging.googleapis.com"] will be created
+  + resource "google_project_service" "apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "secure-api-lab-30797"
+      + service            = "logging.googleapis.com"
+    }
+
+  # google_project_service.apis["monitoring.googleapis.com"] will be created
+  + resource "google_project_service" "apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "secure-api-lab-30797"
+      + service            = "monitoring.googleapis.com"
+    }
+
+  # google_project_service.apis["run.googleapis.com"] will be created
+  + resource "google_project_service" "apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "secure-api-lab-30797"
+      + service            = "run.googleapis.com"
+    }
+
+  # google_project_service.apis["secretmanager.googleapis.com"] will be created
+  + resource "google_project_service" "apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "secure-api-lab-30797"
+      + service            = "secretmanager.googleapis.com"
+    }
+
+  # google_project_service.apis["storage.googleapis.com"] will be created
+  + resource "google_project_service" "apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "secure-api-lab-30797"
+      + service            = "storage.googleapis.com"
+    }
+
+  # google_project_service.apis["sts.googleapis.com"] will be created
+  + resource "google_project_service" "apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "secure-api-lab-30797"
+      + service            = "sts.googleapis.com"
+    }
+
+Plan: 11 to add, 0 to change, 0 to destroy.
