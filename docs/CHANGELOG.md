@@ -167,3 +167,26 @@ Every change: what was done, why, and how to undo it.
   - terraform/staged/
 - Why: Infrastructure is code, reviewed and repeatable
 - Undo: Run terraform destroy. Delete the state bucket with gcloud storage rm -r gs://secure-api-lab-30797-tfstate. APIs stay on by design.
+
+## 2026-12-20 01:44 | feat(network): org guardrails, custom VPC, subnet with flow logs, deny-by-default firewall
+- Files changed:
+  - docs/runbook.md
+  - scripts/checkpoints.txt
+  - terraform/apis.tf
+  - terraform/staged/firewall.tf
+  - terraform/staged/network.tf
+  - terraform/staged/org-policy.tf
+  - evidence/after/
+  - evidence/before/org-policies-org-level.txt
+  - evidence/plans/05-network-verify-outputs.txt
+  - evidence/plans/05-network-verify.txt
+  - evidence/plans/05-network.txt
+  - evidence/screenshots/phase5-firewall-deny.png
+  - evidence/screenshots/phase5-org-policy-no-keys.png
+  - evidence/screenshots/phase5-org-policy-no-vm-ip.png
+  - evidence/screenshots/phase5-subnet-flow-logs.png
+  - terraform/firewall.tf
+  - terraform/network.tf
+  - terraform/org-policy.tf
+- Why: Org policies block new SA keys and VM public IPs, network isolation and traffic evidence for the review
+- Undo: Remove org-policy.tf, network.tf and firewall.tf, then run ./scripts/tf.sh 05-network-undo. The project move into the org is not undone by Terraform. Moving it back out needs the console and a billing re-check.

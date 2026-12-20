@@ -1,0 +1,8 @@
+logConfig:
+  aggregationInterval: INTERVAL_5_SEC
+  enable: true
+  filterExpr: 'true'
+  flowSampling: 0.5
+  metadata: INCLUDE_ALL_METADATA
+name: app-subnet
+privateIpGoogleAccess: true

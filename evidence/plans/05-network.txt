@@ -1,0 +1,161 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # google_compute_firewall.deny_all_egress will be created
+  + resource "google_compute_firewall" "deny_all_egress" {
+      + creation_timestamp = (known after apply)
+      + deletion_policy    = "DELETE"
+      + destination_ranges = [
+          + "0.0.0.0/0",
+        ]
+      + direction          = "EGRESS"
+      + enable_logging     = (known after apply)
+      + id                 = (known after apply)
+      + name               = "deny-all-egress"
+      + network            = "secure-vpc"
+      + priority           = 65000
+      + project            = "secure-api-lab-30797"
+      + self_link          = (known after apply)
+
+      + deny {
+          + ports    = []
+          + protocol = "all"
+        }
+
+      + log_config {
+          + metadata = "INCLUDE_ALL_METADATA"
+        }
+    }
+
+  # google_compute_firewall.deny_all_ingress will be created
+  + resource "google_compute_firewall" "deny_all_ingress" {
+      + creation_timestamp = (known after apply)
+      + deletion_policy    = "DELETE"
+      + destination_ranges = (known after apply)
+      + direction          = "INGRESS"
+      + enable_logging     = (known after apply)
+      + id                 = (known after apply)
+      + name               = "deny-all-ingress"
+      + network            = "secure-vpc"
+      + priority           = 65000
+      + project            = "secure-api-lab-30797"
+      + self_link          = (known after apply)
+      + source_ranges      = [
+          + "0.0.0.0/0",
+        ]
+
+      + deny {
+          + ports    = []
+          + protocol = "all"
+        }
+
+      + log_config {
+          + metadata = "INCLUDE_ALL_METADATA"
+        }
+    }
+
+  # google_compute_network.vpc will be created
+  + resource "google_compute_network" "vpc" {
+      + auto_create_subnetworks                   = false
+      + bgp_always_compare_med                    = (known after apply)
+      + bgp_best_path_selection_mode              = (known after apply)
+      + bgp_inter_region_cost                     = (known after apply)
+      + delete_bgp_always_compare_med             = false
+      + delete_default_routes_on_create           = false
+      + deletion_policy                           = "DELETE"
+      + gateway_ipv4                              = (known after apply)
+      + id                                        = (known after apply)
+      + internal_ipv6_range                       = (known after apply)
+      + mtu                                       = (known after apply)
+      + name                                      = "secure-vpc"
+      + network_firewall_policy_enforcement_order = "AFTER_CLASSIC_FIREWALL"
+      + network_id                                = (known after apply)
+      + numeric_id                                = (known after apply)
+      + project                                   = "secure-api-lab-30797"
+      + routing_mode                              = "REGIONAL"
+      + self_link                                 = (known after apply)
+    }
+
+  # google_compute_subnetwork.app will be created
+  + resource "google_compute_subnetwork" "app" {
+      + allow_subnet_cidr_routes_overlap = (known after apply)
+      + creation_timestamp               = (known after apply)
+      + deletion_policy                  = "DELETE"
+      + external_ipv6_prefix             = (known after apply)
+      + fingerprint                      = (known after apply)
+      + gateway_address                  = (known after apply)
+      + id                               = (known after apply)
+      + internal_ipv6_prefix             = (known after apply)
+      + ip_cidr_range                    = "10.10.0.0/24"
+      + ipv6_cidr_range                  = (known after apply)
+      + ipv6_gce_endpoint                = (known after apply)
+      + name                             = "app-subnet"
+      + network                          = (known after apply)
+      + private_ip_google_access         = true
+      + private_ipv6_google_access       = (known after apply)
+      + project                          = "secure-api-lab-30797"
+      + purpose                          = (known after apply)
+      + region                           = "us-central1"
+      + self_link                        = (known after apply)
+      + stack_type                       = (known after apply)
+      + state                            = (known after apply)
+      + subnetwork_id                    = (known after apply)
+
+      + log_config {
+          + aggregation_interval = "INTERVAL_5_SEC"
+          + filter_expr          = "true"
+          + flow_sampling        = 0.5
+          + metadata             = "INCLUDE_ALL_METADATA"
+        }
+
+      + secondary_ip_range (known after apply)
+    }
+
+  # google_project_organization_policy.no_sa_keys[0] will be created
+  + resource "google_project_organization_policy" "no_sa_keys" {
+      + constraint      = "iam.disableServiceAccountKeyCreation"
+      + deletion_policy = "DELETE"
+      + etag            = (known after apply)
+      + id              = (known after apply)
+      + project         = "secure-api-lab-30797"
+      + update_time     = (known after apply)
+      + version         = (known after apply)
+
+      + boolean_policy {
+          + enforced = true
+        }
+    }
+
+  # google_project_organization_policy.no_vm_external_ip[0] will be created
+  + resource "google_project_organization_policy" "no_vm_external_ip" {
+      + constraint      = "compute.vmExternalIpAccess"
+      + deletion_policy = "DELETE"
+      + etag            = (known after apply)
+      + id              = (known after apply)
+      + project         = "secure-api-lab-30797"
+      + update_time     = (known after apply)
+      + version         = (known after apply)
+
+      + list_policy {
+          + suggested_value = (known after apply)
+
+          + deny {
+              + all = true
+            }
+        }
+    }
+
+  # google_project_service.apis["orgpolicy.googleapis.com"] will be created
+  + resource "google_project_service" "apis" {
+      + deletion_policy    = "DELETE"
+      + disable_on_destroy = false
+      + id                 = (known after apply)
+      + project            = "secure-api-lab-30797"
+      + service            = "orgpolicy.googleapis.com"
+    }
+
+Plan: 7 to add, 0 to change, 0 to destroy.

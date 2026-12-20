@@ -1,0 +1,7 @@
+CONSTRAINT                                          LIST_POLICY  BOOLEAN_POLICY  ETAG
+iam.disableServiceAccountKeyCreation                -            SET             CK6w0tcGEJDvuZAB-
+storage.uniformBucketLevelAccess                    -            SET             CK6w0tcGENCtupAB-
+compute.restrictProtocolForwardingCreationForTypes  SET          -               CK6w0tcGEIC2rJIB-
+iam.disableServiceAccountKeyUpload                  -            SET             CK6w0tcGEODFzJAB-
+iam.automaticIamGrantsForDefaultServiceAccounts     -            SET             CK6w0tcGEPCIp5AB-
+compute.setNewProjectDefaultToZonalDNSOnly          -            SET             CK6w0tcGEMjuwZAB-

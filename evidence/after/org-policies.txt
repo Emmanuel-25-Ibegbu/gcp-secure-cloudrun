@@ -1,0 +1,3 @@
+CONSTRAINT                            LIST_POLICY  BOOLEAN_POLICY  ETAG
+iam.disableServiceAccountKeyCreation  -            SET             CLjumtkGELDK488B-
+compute.vmExternalIpAccess            SET          -               CLjumtkGENCGhNAB-

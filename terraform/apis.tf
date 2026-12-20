@@ -11,6 +11,7 @@ locals {
     "logging.googleapis.com",
     "monitoring.googleapis.com",
     "storage.googleapis.com",
+    "orgpolicy.googleapis.com",
   ]
 }
 
