@@ -1,0 +1,257 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # google_cloud_run_v2_service.api will be created
+  + resource "google_cloud_run_v2_service" "api" {
+      + conditions              = (known after apply)
+      + create_time             = (known after apply)
+      + creator                 = (known after apply)
+      + delete_time             = (known after apply)
+      + deletion_policy         = "DELETE"
+      + deletion_protection     = false
+      + effective_annotations   = (known after apply)
+      + effective_labels        = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + etag                    = (known after apply)
+      + expire_time             = (known after apply)
+      + generation              = (known after apply)
+      + id                      = (known after apply)
+      + ingress                 = "INGRESS_TRAFFIC_ALL"
+      + last_modifier           = (known after apply)
+      + latest_created_revision = (known after apply)
+      + latest_ready_revision   = (known after apply)
+      + launch_stage            = (known after apply)
+      + location                = "us-central1"
+      + name                    = "secure-api"
+      + observed_generation     = (known after apply)
+      + project                 = "secure-api-lab-30797"
+      + reconciling             = (known after apply)
+      + terminal_condition      = (known after apply)
+      + terraform_labels        = {
+          + "goog-terraform-provisioned" = "true"
+        }
+      + traffic_statuses        = (known after apply)
+      + uid                     = (known after apply)
+      + update_time             = (known after apply)
+      + uri                     = (known after apply)
+      + urls                    = (known after apply)
+
+      + scaling (known after apply)
+
+      + template {
+          + max_instance_request_concurrency = (known after apply)
+          + service_account                  = "api-runtime@secure-api-lab-30797.iam.gserviceaccount.com"
+          + timeout                          = (known after apply)
+
+          + containers {
+              + build_info = (known after apply)
+              + image      = "us-docker.pkg.dev/cloudrun/container/hello"
+
+              + env {
+                  + name  = "DATA_BUCKET"
+                  + value = "secure-api-lab-30797-app-data"
+                }
+              + env {
+                  + name  = "PSP_SECRET_KEY"
+                    # (1 unchanged attribute hidden)
+
+                  + value_source {
+                      + secret_key_ref {
+                          + secret  = "psp-secret-key"
+                          + version = "latest"
+                        }
+                    }
+                }
+
+              + ports {
+                  + container_port = 8080
+                  + name           = (known after apply)
+                }
+
+              + resources (known after apply)
+
+              + startup_probe (known after apply)
+            }
+
+          + scaling {
+              + max_instance_count = 3
+              + min_instance_count = 0
+            }
+
+          + vpc_access {
+              + egress = "PRIVATE_RANGES_ONLY"
+
+              + network_interfaces {
+                  + network    = "projects/secure-api-lab-30797/global/networks/secure-vpc"
+                  + subnetwork = "projects/secure-api-lab-30797/regions/us-central1/subnetworks/app-subnet"
+                }
+            }
+        }
+
+      + traffic (known after apply)
+    }
+
+  # google_cloud_run_v2_service_iam_member.public_invoker will be created
+  + resource "google_cloud_run_v2_service_iam_member" "public_invoker" {
+      + etag     = (known after apply)
+      + id       = (known after apply)
+      + location = "us-central1"
+      + member   = "allUsers"
+      + name     = "secure-api"
+      + project  = (known after apply)
+      + role     = "roles/run.invoker"
+    }
+
+  # google_monitoring_alert_policy.errors will be created
+  + resource "google_monitoring_alert_policy" "errors" {
+      + combiner              = "OR"
+      + creation_record       = (known after apply)
+      + deletion_policy       = "DELETE"
+      + display_name          = "secure-api 5xx errors"
+      + enabled               = true
+      + id                    = (known after apply)
+      + name                  = (known after apply)
+      + notification_channels = [
+          + "projects/secure-api-lab-30797/notificationChannels/16727149320533595513",
+        ]
+      + project               = "secure-api-lab-30797"
+
+      + conditions {
+          + display_name = "More than 1 server error per minute"
+          + name         = (known after apply)
+
+          + condition_threshold {
+              + comparison      = "COMPARISON_GT"
+              + duration        = "60s"
+              + filter          = "resource.type=\"cloud_run_revision\" AND resource.label.service_name=\"secure-api\" AND metric.type=\"run.googleapis.com/request_count\" AND metric.label.response_code_class=\"5xx\""
+              + threshold_value = 1
+
+              + aggregations {
+                  + alignment_period     = "60s"
+                  + cross_series_reducer = "REDUCE_SUM"
+                  + per_series_aligner   = "ALIGN_SUM"
+                }
+
+              + trigger {
+                  + count = 1
+                }
+            }
+        }
+    }
+
+  # google_monitoring_alert_policy.latency will be created
+  + resource "google_monitoring_alert_policy" "latency" {
+      + combiner              = "OR"
+      + creation_record       = (known after apply)
+      + deletion_policy       = "DELETE"
+      + display_name          = "secure-api high latency"
+      + enabled               = true
+      + id                    = (known after apply)
+      + name                  = (known after apply)
+      + notification_channels = [
+          + "projects/secure-api-lab-30797/notificationChannels/16727149320533595513",
+        ]
+      + project               = "secure-api-lab-30797"
+
+      + conditions {
+          + display_name = "p95 latency above 1 second"
+          + name         = (known after apply)
+
+          + condition_threshold {
+              + comparison      = "COMPARISON_GT"
+              + duration        = "120s"
+              + filter          = "resource.type=\"cloud_run_revision\" AND resource.label.service_name=\"secure-api\" AND metric.type=\"run.googleapis.com/request_latencies\""
+              + threshold_value = 1000
+
+              + aggregations {
+                  + alignment_period     = "60s"
+                  + cross_series_reducer = "REDUCE_MAX"
+                  + group_by_fields      = [
+                      + "resource.label.service_name",
+                    ]
+                  + per_series_aligner   = "ALIGN_PERCENTILE_95"
+                }
+
+              + trigger {
+                  + count = 1
+                }
+            }
+        }
+    }
+
+  # google_monitoring_alert_policy.uptime will be created
+  + resource "google_monitoring_alert_policy" "uptime" {
+      + combiner              = "OR"
+      + creation_record       = (known after apply)
+      + deletion_policy       = "DELETE"
+      + display_name          = "secure-api is down"
+      + enabled               = true
+      + id                    = (known after apply)
+      + name                  = (known after apply)
+      + notification_channels = [
+          + "projects/secure-api-lab-30797/notificationChannels/16727149320533595513",
+        ]
+      + project               = "secure-api-lab-30797"
+
+      + conditions {
+          + display_name = "Uptime check failing"
+          + name         = (known after apply)
+
+          + condition_threshold {
+              + comparison      = "COMPARISON_GT"
+              + duration        = "120s"
+              + filter          = (known after apply)
+              + threshold_value = 1
+
+              + aggregations {
+                  + alignment_period     = "60s"
+                  + cross_series_reducer = "REDUCE_COUNT_FALSE"
+                  + group_by_fields      = [
+                      + "resource.label.*",
+                    ]
+                  + per_series_aligner   = "ALIGN_NEXT_OLDER"
+                }
+
+              + trigger {
+                  + count = 1
+                }
+            }
+        }
+    }
+
+  # google_monitoring_uptime_check_config.api will be created
+  + resource "google_monitoring_uptime_check_config" "api" {
+      + checker_type    = (known after apply)
+      + deletion_policy = "DELETE"
+      + display_name    = "secure-api /health"
+      + id              = (known after apply)
+      + name            = (known after apply)
+      + period          = "60s"
+      + project         = "secure-api-lab-30797"
+      + timeout         = "10s"
+      + uptime_check_id = (known after apply)
+
+      + http_check {
+          + headers        = (known after apply)
+          + path           = "/health"
+          + port           = 443
+          + request_method = "GET"
+          + use_ssl        = true
+          + validate_ssl   = true
+        }
+
+      + monitored_resource {
+          + labels = (known after apply)
+          + type   = "uptime_url"
+        }
+    }
+
+Plan: 6 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + api_url        = (known after apply)

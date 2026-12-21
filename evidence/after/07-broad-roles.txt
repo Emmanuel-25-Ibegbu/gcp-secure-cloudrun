@@ -1,0 +1,4 @@
+ROLE          MEMBERS
+roles/editor  serviceAccount:667089405913-compute@developer.gserviceaccount.com
+roles/editor  serviceAccount:ci-deployer@secure-api-lab-30797.iam.gserviceaccount.com
+roles/owner   user:emmanuelibegbu25@gmail.com

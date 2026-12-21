@@ -225,3 +225,36 @@ Every change: what was done, why, and how to undo it.
   - terraform/wif.tf
 - Why: Least privilege, no SA keys, keyless CI/CD, no plain-text secrets, recoverable data, and a 180-day audit trail for the review
 - Undo: Move iam.tf, wif.tf, registry.tf, secrets.tf, storage.tf, logging.tf and outputs.tf back to terraform/staged, then run ./scripts/tf.sh 06-stepA-undo. A deleted WIF pool ID stays reserved 30 days. A deleted log bucket can be restored for 7 days.
+
+## 2026-12-21 23:27 | feat: secure-api on Cloud Run with Secret Manager env, dedicated runtime SA and VPC egress, plus uptime check and Slack alerts
+- Files changed:
+  - scripts/checkpoints.txt
+  - terraform/staged/cloudrun.tf
+  - terraform/staged/monitoring.tf
+  - evidence/after/00-run-info.txt
+  - evidence/after/01-networks.txt
+  - evidence/after/02-firewall-rules.txt
+  - evidence/after/03-open-ingress-rules.txt
+  - evidence/after/04-vm-public-ips.txt
+  - evidence/after/05-reserved-addresses.txt
+  - evidence/after/06-iam-policy.json
+  - evidence/after/07-broad-roles.txt
+  - evidence/after/08-service-accounts.txt
+  - evidence/after/09-user-managed-keys.txt
+  - evidence/after/10-cloudrun-env-sources.txt
+  - evidence/after/11-buckets.txt
+  - evidence/after/12-log-buckets.txt
+  - evidence/after/13-log-sinks.txt
+  - evidence/plans/07-stepB-outputs.txt
+  - evidence/plans/07-stepB.txt
+  - evidence/screenshots/after-cloudrun-runtime-sa.png
+  - evidence/screenshots/after-cloudrun-secret-manager.png
+  - evidence/screenshots/stepB-alert-policies.png
+  - evidence/screenshots/stepB-alert-slack-channel.png
+  - evidence/screenshots/stepB-cloudrun-vpc-egress.png
+  - evidence/screenshots/stepB-slack-test-alert.png
+  - evidence/screenshots/stepB-uptime-check.png
+  - terraform/cloudrun.tf
+  - terraform/monitoring.tf
+- Why: Managed runtime with no plain-text secrets and the team learns about problems before customers do
+- Undo: Move cloudrun.tf and monitoring.tf back to terraform/staged, then run ./scripts/tf.sh 07-stepB-undo. Remove the Slack channel in Monitoring notification channels. Disable the secret version with gcloud secrets versions disable 1 --secret psp-secret-key.

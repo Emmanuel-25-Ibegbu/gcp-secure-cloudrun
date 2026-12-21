@@ -1,0 +1,2 @@
+NAME                                          ADDRESS/RANGE  TYPE      PURPOSE     NETWORK  REGION       SUBNET      STATUS
+serverless-ipv4-cloudrun-1797890080032952537  10.10.0.16/28  INTERNAL  SERVERLESS           us-central1  app-subnet  RESERVED

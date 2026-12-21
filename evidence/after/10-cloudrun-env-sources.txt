@@ -1,0 +1,7 @@
+== core-api
+PSP_SECRET_KEY	PLAINTEXT
+runtime SA: 667089405913-compute@developer.gserviceaccount.com
+== secure-api
+DATA_BUCKET	PLAINTEXT
+PSP_SECRET_KEY	SECRET_MANAGER
+runtime SA: api-runtime@secure-api-lab-30797.iam.gserviceaccount.com
