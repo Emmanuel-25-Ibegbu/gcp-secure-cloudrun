@@ -258,3 +258,15 @@ Every change: what was done, why, and how to undo it.
   - terraform/monitoring.tf
 - Why: Managed runtime with no plain-text secrets and the team learns about problems before customers do
 - Undo: Move cloudrun.tf and monitoring.tf back to terraform/staged, then run ./scripts/tf.sh 07-stepB-undo. Remove the Slack channel in Monitoring notification channels. Disable the secret version with gcloud secrets versions disable 1 --secret psp-secret-key.
+
+## 2026-12-21 23:59 | ci: keyless GitHub Actions pipeline builds, pushes and deploys the Flask API to Cloud Run
+- Files changed:
+  - --location=us-central1
+  - --public-access-prevention
+  - --uniform-bucket-level-access
+  - .github/workflows/deploy.yml.disabled
+  - scripts/checkpoints.txt
+  - .github/workflows/deploy.yml
+  - "evidence/screenshots/Screenshot 2026-12-21 234456.png"
+- Why: Repeatable deployments with no stored keys, every release tied to a commit SHA
+- Undo: Rename .github/workflows/deploy.yml back to deploy.yml.disabled. Roll back a bad release with gcloud run services update-traffic secure-api --to-revisions REVISION=100.
