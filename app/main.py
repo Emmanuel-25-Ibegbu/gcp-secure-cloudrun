@@ -19,7 +19,7 @@ def status():
     return jsonify(
         service="secure-api",
         version=os.environ.get("K_REVISION", "local"),
-        payment_key_loaded=bool(os.environ.get("PAYMENT_API_KEY")),
+        psp_key_loaded=bool(os.environ.get("PSP_SECRET_KEY")),
     ), 200
 
 

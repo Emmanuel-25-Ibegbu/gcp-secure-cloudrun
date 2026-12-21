@@ -28,10 +28,10 @@ resource "google_cloud_run_v2_service" "api" {
       }
 
       env {
-        name = "PAYMENT_API_KEY"
+        name = "PSP_SECRET_KEY"
         value_source {
           secret_key_ref {
-            secret  = google_secret_manager_secret.payment_api_key.secret_id
+            secret  = google_secret_manager_secret.psp_secret_key.secret_id
             version = "latest"
           }
         }
@@ -52,7 +52,7 @@ resource "google_cloud_run_v2_service" "api" {
     ]
   }
 
-  depends_on = [google_secret_manager_secret_iam_member.runtime_reads_payment_key]
+  depends_on = [google_secret_manager_secret_iam_member.runtime_reads_psp_key]
 }
 
 # Public customer API: anyone may call it over HTTPS

@@ -3,7 +3,7 @@ locals {
   data_access_services = [
     "secretmanager.googleapis.com",
     "storage.googleapis.com",
-    "iamcredentials.googleapis.com",
+    "iam.googleapis.com",
     "sts.googleapis.com",
   ]
 }

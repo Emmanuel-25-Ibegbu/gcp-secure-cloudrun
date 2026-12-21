@@ -190,3 +190,38 @@ Every change: what was done, why, and how to undo it.
   - terraform/org-policy.tf
 - Why: Org policies block new SA keys and VM public IPs, network isolation and traffic evidence for the review
 - Undo: Remove org-policy.tf, network.tf and firewall.tf, then run ./scripts/tf.sh 05-network-undo. The project move into the org is not undone by Terraform. Moving it back out needs the console and a billing re-check.
+
+## 2026-12-21 16:55 | feat: per-job service accounts, keyless GitHub login (WIF), registry, PSP secret, data bucket, 180-day security logging
+- Files changed:
+  - app/main.py
+  - docs/runbook.md
+  - scripts/checkpoints.txt
+  - terraform/staged/cloudrun.tf
+  - terraform/staged/iam.tf
+  - terraform/staged/logging.tf
+  - terraform/staged/outputs.tf
+  - terraform/staged/registry.tf
+  - terraform/staged/secrets.tf
+  - terraform/staged/storage.tf
+  - terraform/staged/wif.tf
+  - evidence/plans/06-stepA-retry-outputs.txt
+  - evidence/plans/06-stepA-retry.txt
+  - evidence/plans/06-stepA.txt
+  - evidence/screenshots/after-security-log-bucket-180d.png
+  - evidence/screenshots/stepA-audit-logs-data-access.png
+  - evidence/screenshots/stepA-data-bucket-config.png
+  - evidence/screenshots/stepA-gh-deployer-no-keys.png
+  - evidence/screenshots/stepA-log-sink.png
+  - evidence/screenshots/stepA-registry-immutable.png
+  - evidence/screenshots/stepA-secret-permissions.png
+  - evidence/screenshots/stepA-service-accounts.png
+  - evidence/screenshots/stepA-wif-provider-condition.png
+  - terraform/iam.tf
+  - terraform/logging.tf
+  - terraform/outputs.tf
+  - terraform/registry.tf
+  - terraform/secrets.tf
+  - terraform/storage.tf
+  - terraform/wif.tf
+- Why: Least privilege, no SA keys, keyless CI/CD, no plain-text secrets, recoverable data, and a 180-day audit trail for the review
+- Undo: Move iam.tf, wif.tf, registry.tf, secrets.tf, storage.tf, logging.tf and outputs.tf back to terraform/staged, then run ./scripts/tf.sh 06-stepA-undo. A deleted WIF pool ID stays reserved 30 days. A deleted log bucket can be restored for 7 days.

@@ -1,0 +1,3 @@
+deployer_email = "gh-deployer@secure-api-lab-30797.iam.gserviceaccount.com"
+runtime_email = "api-runtime@secure-api-lab-30797.iam.gserviceaccount.com"
+wif_provider = "projects/667089405913/locations/global/workloadIdentityPools/github-pool/providers/github-provider"
