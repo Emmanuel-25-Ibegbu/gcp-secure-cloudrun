@@ -270,3 +270,19 @@ Every change: what was done, why, and how to undo it.
   - "evidence/screenshots/Screenshot 2026-12-21 234456.png"
 - Why: Repeatable deployments with no stored keys, every release tied to a commit SHA
 - Undo: Rename .github/workflows/deploy.yml back to deploy.yml.disabled. Roll back a bad release with gcloud run services update-traffic secure-api --to-revisions REVISION=100.
+
+## 2026-12-25 19:51 | docs: keyless pipeline proof (green Actions run, no GCP keys in GitHub, image list) and WIF repo name fix
+- Files changed:
+  - "evidence/screenshots/Screenshot 2026-12-21 234456.png"
+  - scripts/checkpoints.txt
+  - evidence/after/artifact-images.txt
+  - evidence/plans/08-stepC-wif-fix-outputs.txt
+  - evidence/plans/08-stepC-wif-fix.txt
+  - evidence/screenshots/stepC-cloudrun-own-image.png
+  - evidence/screenshots/stepC-github-no-secrets.png
+  - evidence/screenshots/stepC-github-variables.png
+  - evidence/screenshots/stepC-keyless-auth-step.png
+  - evidence/screenshots/stepC-pipeline-green-deployment.png
+  - evidence/screenshots/stepC-wif-rejected-wrong-repo.png
+- Why: Show the auditor that CI/CD deploys with no stored keys and that the WIF rule rejects a wrong repo
+- Undo: Delete the evidence files. To undo the WIF fix, set github_repo back in terraform.tfvars and run ./scripts/tf.sh. No other cloud change.
