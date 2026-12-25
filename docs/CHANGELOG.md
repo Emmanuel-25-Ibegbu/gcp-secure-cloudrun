@@ -286,3 +286,10 @@ Every change: what was done, why, and how to undo it.
   - evidence/screenshots/stepC-wif-rejected-wrong-repo.png
 - Why: Show the auditor that CI/CD deploys with no stored keys and that the WIF rule rejects a wrong repo
 - Undo: Delete the evidence files. To undo the WIF fix, set github_repo back in terraform.tfvars and run ./scripts/tf.sh. No other cloud change.
+
+## 2026-12-25 20:01 | docs: evidence index explaining every screenshot and evidence folder
+- Files changed:
+  - scripts/checkpoints.txt
+  - evidence/README.md
+- Why: An auditor can see what each file proves and which control or finding it supports
+- Undo: Delete evidence/README.md. No cloud change.

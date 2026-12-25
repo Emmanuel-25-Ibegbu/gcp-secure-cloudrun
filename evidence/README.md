@@ -1,0 +1,80 @@
+# Evidence
+
+Proof for the controls in [docs/evidence-pack.md](../docs/evidence-pack.md) and the findings in [docs/findings.md](../docs/findings.md).
+
+Project: secure-api-lab-30797, region us-central1. This is a portfolio rebuild of a real job brief. All secret values shown are random and work nowhere.
+
+## Folders
+
+| Folder | What it holds | How it was made |
+|---|---|---|
+| before/ | The insecure starting state, 14 text files | scripts/security-audit.sh on 2026-12-18, before any fix |
+| after/ | The same checks after the secure build, plus extra proof files | scripts/security-audit.sh and gcloud, re-run in the remediation step |
+| plans/ | Every Terraform plan before it was applied, plus outputs | scripts/tf.sh saves each plan here before asking to apply |
+| screenshots/ | Console and GitHub screenshots, listed below | Taken by hand after each step |
+
+Read before/ and after/ side by side. The same file number checks the same thing, so 03-open-ingress-rules.txt in both folders shows the firewall before and after.
+
+## Screenshots
+
+File names start with when they were taken: before (insecure baseline), setup, phase5, stepA, stepB, stepC, after (the fixed state of a finding).
+
+### Baseline and setup
+
+| File | What it shows | Why it matters | Links to |
+|---|---|---|---|
+| setup-budget-alert.png | $7 monthly budget with alerts at 50, 90, 100 and 150 percent | Cost guardrail for the lab project | Setup |
+| before-firewall.png | default-allow-ssh (tcp:22), default-allow-rdp (tcp:3389) and default-allow-icmp open to 0.0.0.0/0 | Anyone on the internet could try to reach VMs on SSH and RDP | F1 |
+| before-iam.png | ci-deployer and the default compute account both hold Editor on the project | One leaked identity could change almost anything | F2, F5 |
+| before-sa-key.png | ci-deployer has an active user-managed key that never expires | A downloaded key works forever if it leaks | F3 |
+| before-cloudrun-secret.png | core-api shows PSP_SECRET_KEY and its value in plain text | Anyone with view access to the service can read the secret | F4 |
+| before-log-buckets.png | Only _Default (30 days) and _Required (400 days, admin activity only) | No bucket keeps security logs for the 180 days the brief requires | F6 |
+
+### Foundation and guardrails
+
+| File | What it shows | Why it matters | Links to |
+|---|---|---|---|
+| state-bucket.png | Terraform state bucket: not public, uniform access, versioning on | State stays private and old versions can be recovered | C01 |
+| phase5-subnet-flow-logs.png | app-subnet in secure-vpc with private Google access on | The app network is separate from the default network | C02, C10 |
+| phase5-firewall-deny.png | deny-all-ingress and deny-all-egress on secure-vpc, priority 65000 | The new network blocks all traffic unless a rule allows it | C03, F1 |
+| phase5-org-policy-no-keys.png | iam.disableServiceAccountKeyCreation enforced on the project | Nobody can create a new service account key, so F3 cannot come back | C06, C17 |
+| phase5-org-policy-no-vm-ip.png | compute.vmExternalIpAccess set to deny all | No VM in this project can get a public IP | C04, C17 |
+
+### Step A: identities, keyless login, registry, secret, data, logging
+
+| File | What it shows | Why it matters | Links to |
+|---|---|---|---|
+| stepA-service-accounts.png | api-runtime and gh-deployer with no keys, next to ci-deployer which still has one | One account per job, and the new accounts are keyless | C05, C06 |
+| stepA-gh-deployer-no-keys.png | gh-deployer Keys tab: no rows | The deploy account has no key to steal | C06, C07 |
+| stepA-wif-provider-condition.png | WIF provider rule: only repo Emmanuel-25-Ibegbu/gcp-secure-cloudrun on refs/heads/main | GitHub can log in only from this repo and branch | C07 |
+| stepA-registry-immutable.png | Artifact Registry repo secure-api, Docker, immutable tags True | A released image tag cannot be replaced | C16 |
+| stepA-secret-permissions.png | api-runtime is the only direct Secret Accessor on psp-secret-key. Editor grants still inherited at this point | Only the app can read the secret. The inherited Editor grants are removed in Step D | C08, F2, F5 |
+| stepA-data-bucket-config.png | secure-api-lab-30797-app-data: uniform access, not public, soft delete 7 days, versioning on | Deleted or overwritten files can be recovered | C14 |
+| stepA-audit-logs-data-access.png | Admin read, Data read and Data write on for Storage, IAM, Secret Manager and STS | Every read of a secret, file or login token is recorded | C09 |
+| after-security-log-bucket-180d.png | security-logs-180d with 180 days retention | Security logs are kept as long as the brief requires | C11, F6 |
+| stepA-log-sink.png | Sink security-logs-to-180d sends audit, VPC flow and firewall logs to that bucket, with data already flowing | The right logs actually reach the 180-day bucket | C10, C11, F6 |
+
+### Step B: Cloud Run and alerts
+
+| File | What it shows | Why it matters | Links to |
+|---|---|---|---|
+| after-cloudrun-secret-manager.png | secure-api reads PSP_SECRET_KEY from Secret Manager (psp-secret-key, latest), no value visible | The secret is no longer stored in plain text | C08, F4 |
+| after-cloudrun-runtime-sa.png | secure-api runs as Cloud Run runtime for secure-api (api-runtime) | The app no longer runs as an Editor account | C05, F5 |
+| stepB-cloudrun-vpc-egress.png | Direct VPC egress to secure-vpc and app-subnet, private ranges only | Private traffic goes through the controlled network | C02 |
+| stepB-uptime-check.png | secure-api /health at 100 percent uptime from 6 regions, HTTPS with SSL validation | The service is checked every 60 seconds from outside | C12 |
+| stepB-alert-policies.png | 3 alert policies on: service down, 5xx errors, high latency | The team hears about problems before customers do | C12 |
+| stepB-alert-slack-channel.png | Alert policy notification channel: Slack | Alerts reach people, not just a console | C12 |
+| stepB-slack-test-alert.png | Test notification from Google Cloud Monitoring in #secure-api-alerts-gcp | The Slack connection works end to end | C12 |
+
+### Step C: keyless pipeline
+
+| File | What it shows | Why it matters | Links to |
+|---|---|---|---|
+| stepC-github-variables.png | 4 repository variables: project, region, WIF provider, deployer account | The pipeline needs only IDs, not keys | C07 |
+| stepC-github-no-secrets.png | This repository has no secrets | No GCP key is stored in GitHub | C06, C07 |
+| stepC-wif-rejected-wrong-repo.png | First run failed: token rejected by the attribute condition (repo name typo in config) | The WIF rule refuses any repo that does not match exactly | C07 |
+| stepC-keyless-auth-step.png | Authenticate to Google Cloud (keyless) passed, then build, push, deploy and smoke test | GitHub deployed with a short-lived token, no key file | C07 |
+| stepC-pipeline-green-deployment.png | Successful run with the deployment record: commit f08c4bc, image tagged with the same commit, service URL | Every release traces back to its exact code | C07, C15, C16 |
+| stepC-cloudrun-own-image.png | Revision 00002 takes 100 percent of traffic and runs the image from Artifact Registry | The real app replaced the placeholder image | C07, C16 |
+
+Step D adds the alert test screenshots and the after screenshots for F1, F2, F3 and F5. Step E adds the restore test.
