@@ -293,3 +293,9 @@ Every change: what was done, why, and how to undo it.
   - evidence/README.md
 - Why: An auditor can see what each file proves and which control or finding it supports
 - Undo: Delete evidence/README.md. No cloud change.
+
+## 2026-12-25 20:13 | docs: evidence index explaining every screenshot and evidence folder
+- Files changed:
+  - evidence/README.md
+- Why: An auditor can see what each file proves and which control or finding it supports
+- Undo: Delete evidence/README.md. No cloud change.
