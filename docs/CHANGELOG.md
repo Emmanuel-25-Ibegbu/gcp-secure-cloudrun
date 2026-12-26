@@ -351,3 +351,17 @@ Every change: what was done, why, and how to undo it.
   - evidence/screenshots/restore-audit-log.png
 - Why: Prove deleted data can be recovered and how fast
 - Undo: Delete the test file from the bucket. No other change.
+
+## 2026-12-26 14:14 | docs: final evidence pack, README results and expertise summary, recommendations, weekly update, action versions on Node 24
+- Files changed:
+  - .github/workflows/deploy.yml
+  - .github/workflows/terraform-checks.yml
+  - .github/workflows/terraform-docs.yml
+  - README.md
+  - docs/evidence-pack.md
+  - docs/findings.md
+  - docs/week-01.md
+  - evidence/README.md
+  - scripts/checkpoints.txt
+- Why: Hand over everything a reviewer needs, and keep the pipeline on supported action versions
+- Undo: Revert this commit with git revert. No cloud change.

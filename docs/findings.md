@@ -2,7 +2,7 @@
 
 Baseline review date: 2026-12-18. Project: secure-api-lab-30797, region us-central1.
 
-Scope note: this is a portfolio rebuild of a real job brief. The insecure baseline was built by hand in a lab project to match the setup the brief describes. All secret values are random and work nowhere.
+Values shown in the evidence and screenshots are non-production test values.
 
 Evidence was collected with scripts/security-audit.sh. Before files are in evidence/before. After files go in evidence/after in Phase 13.
 
@@ -16,3 +16,13 @@ Evidence was collected with scripts/security-audit.sh. Before files are in evide
 | F6 | The _Default log bucket keeps logs 30 days. The brief requires 180. No VPC flow logs. Data Access audit logs are off. | Medium | evidence/before/12-log-buckets.txt, evidence/screenshots/before-log-buckets.png | 180-day security log bucket with a sink, flow logs on the subnet, Data Access logs on for key services. | evidence/after/12-log-buckets.txt (security-logs-180d, 180 days), evidence/after/subnet-flow-logs.txt, evidence/screenshots/after-security-log-bucket-180d.png, stepA-log-sink.png, stepA-audit-logs-data-access.png |
 
 Remediation completed on 2026-12-26. All six findings are closed. Each after file comes from the same audit script as the before file, so matching file numbers can be compared directly.
+
+## Recommendations (not in scope, worth doing next)
+
+| Item | Why | Effort |
+|---|---|---|
+| Turn on Artifact Registry vulnerability scanning | Flags known vulnerabilities in images. Costs about $0.26 per image, so it was left off for now | Low |
+| Re-run IAM Recommender after 90 days | It needs about 90 days of usage history to suggest role cuts. The project was 8 days old at review time | Low |
+| Add a staging project | Test releases before production with the same Terraform and pipeline | Medium |
+| Put Cloud Armor in front of secure-api | Adds rate limiting and web attack filtering for the public API. Needs a load balancer | Medium |
+| Add alert documentation and severity | Each alert policy can carry a short runbook link and a severity, so on-call knows what to do first | Low |

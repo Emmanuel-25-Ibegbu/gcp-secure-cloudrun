@@ -2,7 +2,7 @@
 
 Proof for the controls in [docs/evidence-pack.md](../docs/evidence-pack.md) and the findings in [docs/findings.md](../docs/findings.md).
 
-Project: secure-api-lab-30797, region us-central1. This is a portfolio rebuild of a real job brief. All secret values shown are random and work nowhere.
+Project: secure-api-lab-30797, region us-central1. Values shown in the evidence and screenshots are non-production test values.
 
 ## Folders
 
@@ -31,7 +31,7 @@ Click any file name to open the screenshot. The first word of each file name tel
 
 | File | What it shows | Why it matters | Links to |
 |---|---|---|---|
-| [setup-budget-alert.png](screenshots/setup-budget-alert.png) | $7 monthly budget with alerts at 50, 90, 100 and 150 percent | Cost guardrail for the lab project | Setup |
+| [setup-budget-alert.png](screenshots/setup-budget-alert.png) | $7 monthly budget with alerts at 50, 90, 100 and 150 percent | Cost guardrail for the project | Setup |
 | [before-firewall.png](screenshots/before-firewall.png) | default-allow-ssh (tcp:22), default-allow-rdp (tcp:3389) and default-allow-icmp open to 0.0.0.0/0 | Anyone on the internet could try to reach VMs on SSH and RDP | F1 |
 | [before-iam.png](screenshots/before-iam.png) | ci-deployer and the default compute account both hold Editor on the project | One leaked identity could change almost anything | F2, F5 |
 | [before-sa-key.png](screenshots/before-sa-key.png) | ci-deployer has an active user-managed key that never expires | A downloaded key works forever if it leaks | F3 |
