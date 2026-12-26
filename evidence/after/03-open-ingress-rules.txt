@@ -1,5 +1,2 @@
-NAME                NETWORK     ALLOW
-default-allow-icmp  default     icmp
-default-allow-rdp   default     tcp:3389
-default-allow-ssh   default     tcp:22
-deny-all-ingress    secure-vpc
+NAME              NETWORK     ALLOW
+deny-all-ingress  secure-vpc

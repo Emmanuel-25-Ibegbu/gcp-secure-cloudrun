@@ -312,3 +312,30 @@ Every change: what was done, why, and how to undo it.
   - evidence/screenshots/alert-latency-slack-open-closed.png
 - Why: Prove each alert reaches the team and clears by itself
 - Undo: Delete the alert screenshots. The fault test flag was already removed from Cloud Run and ingress is back to all.
+
+## 2026-12-26 11:01 | fix(security): remediate findings F1 to F6 with after evidence
+- Files changed:
+  - docs/findings.md
+  - evidence/README.md
+  - evidence/after/00-run-info.txt
+  - evidence/after/01-networks.txt
+  - evidence/after/02-firewall-rules.txt
+  - evidence/after/03-open-ingress-rules.txt
+  - evidence/after/06-iam-policy.json
+  - evidence/after/07-broad-roles.txt
+  - evidence/after/08-service-accounts.txt
+  - evidence/after/09-user-managed-keys.txt
+  - evidence/after/10-cloudrun-env-sources.txt
+  - evidence/after/iam-recommender.txt
+  - evidence/before/rule-default-allow-icmp.json
+  - evidence/before/rule-default-allow-internal.json
+  - evidence/before/rule-default-allow-rdp.json
+  - evidence/before/rule-default-allow-ssh.json
+  - evidence/screenshots/after-cloudrun-services.png
+  - evidence/screenshots/after-firewall.png
+  - evidence/screenshots/after-iam.png
+  - evidence/screenshots/after-secret-permissions.png
+  - evidence/screenshots/after-service-accounts-no-keys.png
+  - evidence/screenshots/after-vpc-networks.png
+- Why: Close the misconfigurations found in the baseline review
+- Undo: Recreate firewall rules from evidence/before/rule-*.json. Restore service accounts within 30 days with gcloud iam service-accounts undelete. Deleted keys stay deleted by design.

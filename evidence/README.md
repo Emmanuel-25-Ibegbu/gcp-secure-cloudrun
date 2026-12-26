@@ -98,4 +98,19 @@ Each alert was set off on purpose with the app's test-only fault routes, which a
 | [alert-downtime-slack-open-closed.png](screenshots/alert-downtime-slack-open-closed.png) | Slack: secure-api is down opened at 9:23 AM when the uptime check started failing, then closed at 9:29 AM when it returned to normal | The outage alert reaches the team and clears when the service is back | C12 |
 | [alert-downtime-incident-chart.png](screenshots/alert-downtime-incident-chart.png) | Incident page: failing checks rise from 0 to 6, meaning all 6 checker regions could not reach the API, then fall back to 0. Duration 6 minutes 1 second | Shows the outage was seen from every region, not one flaky checker | C12 |
 
-Step D also adds the after screenshots for F1, F2, F3 and F5. Step E adds the restore test.
+### Step D: remediation, the after state
+
+These match the before- screenshots. The firewall rules were backed up to before/rule-*.json before deletion.
+
+| File | What it shows | Why it matters | Links to |
+|---|---|---|---|
+| [after-firewall.png](screenshots/after-firewall.png) | Only deny-all-ingress and deny-all-egress on secure-vpc. The open default SSH, RDP and ICMP rules are gone | Nothing on the internet can reach the network unless a rule allows it | F1, C03 |
+| [after-vpc-networks.png](screenshots/after-vpc-networks.png) | Only secure-vpc, custom mode, 1 subnet, 2 firewall rules. The default network is deleted | The auto-created network with open rules no longer exists | F1, C02 |
+| [after-iam.png](screenshots/after-iam.png) | api-runtime has Logs Writer and Monitoring Metric Writer, gh-deployer has Cloud Run Developer, the project owner keeps Owner. No service account has Editor | Each identity has only what its job needs | F2, F5, C05 |
+| [after-service-accounts-no-keys.png](screenshots/after-service-accounts-no-keys.png) | ci-deployer is gone. api-runtime, gh-deployer and the default compute account all show No keys | No long-lived key exists in the project | F2, F3, C06 |
+| [after-secret-permissions.png](screenshots/after-secret-permissions.png) | psp-secret-key: only api-runtime (Secret Accessor) and the project owner. The inherited Editor entries are gone | Compare with stepA-secret-permissions.png. Only the app can read the secret | F2, F4, F5, C08 |
+| [after-cloudrun-services.png](screenshots/after-cloudrun-services.png) | Only secure-api is running. core-api with the plain-text secret is deleted | The service that exposed the secret no longer exists | F4 |
+
+IAM Recommender was enabled and run (after/iam-recommender.txt). It returned no recommendations, because it needs about 90 days of usage history and the project was 8 days old.
+
+Step E adds the restore test.

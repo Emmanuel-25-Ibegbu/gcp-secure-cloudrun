@@ -1,0 +1,26 @@
+{
+  "allowed": [
+    {
+      "IPProtocol": "tcp",
+      "ports": [
+        "22"
+      ]
+    }
+  ],
+  "creationTimestamp": "2026-12-18T08:12:31.382-08:00",
+  "description": "Allow SSH from anywhere",
+  "direction": "INGRESS",
+  "disabled": false,
+  "id": "6338195258874651167",
+  "kind": "compute#firewall",
+  "logConfig": {
+    "enable": false
+  },
+  "name": "default-allow-ssh",
+  "network": "https://www.googleapis.com/compute/v1/projects/secure-api-lab-30797/global/networks/default",
+  "priority": 65534,
+  "selfLink": "https://www.googleapis.com/compute/v1/projects/secure-api-lab-30797/global/firewalls/default-allow-ssh",
+  "sourceRanges": [
+    "0.0.0.0/0"
+  ]
+}

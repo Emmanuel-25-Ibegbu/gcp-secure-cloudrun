@@ -84,13 +84,6 @@
     },
     {
       "members": [
-        "serviceAccount:667089405913-compute@developer.gserviceaccount.com",
-        "serviceAccount:ci-deployer@secure-api-lab-30797.iam.gserviceaccount.com"
-      ],
-      "role": "roles/editor"
-    },
-    {
-      "members": [
         "serviceAccount:api-runtime@secure-api-lab-30797.iam.gserviceaccount.com"
       ],
       "role": "roles/logging.logWriter"
@@ -126,6 +119,6 @@
       "role": "roles/run.serviceAgent"
     }
   ],
-  "etag": "BwZjBsdhNCQ=",
+  "etag": "BwZjhfjxIgU=",
   "version": 1
 }

@@ -1,0 +1,23 @@
+{
+  "allowed": [
+    {
+      "IPProtocol": "icmp"
+    }
+  ],
+  "creationTimestamp": "2026-12-18T08:12:31.382-08:00",
+  "description": "Allow ICMP from anywhere",
+  "direction": "INGRESS",
+  "disabled": false,
+  "id": "4306652324589855263",
+  "kind": "compute#firewall",
+  "logConfig": {
+    "enable": false
+  },
+  "name": "default-allow-icmp",
+  "network": "https://www.googleapis.com/compute/v1/projects/secure-api-lab-30797/global/networks/default",
+  "priority": 65534,
+  "selfLink": "https://www.googleapis.com/compute/v1/projects/secure-api-lab-30797/global/firewalls/default-allow-icmp",
+  "sourceRanges": [
+    "0.0.0.0/0"
+  ]
+}
