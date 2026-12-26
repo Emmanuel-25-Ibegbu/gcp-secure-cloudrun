@@ -299,3 +299,16 @@ Every change: what was done, why, and how to undo it.
   - evidence/README.md
 - Why: An auditor can see what each file proves and which control or finding it supports
 - Undo: Delete evidence/README.md. No cloud change.
+
+## 2026-12-26 10:13 | test: uptime, 5xx and latency alerts fired in Slack and resolved, with incident charts
+- Files changed:
+  - evidence/README.md
+  - scripts/checkpoints.txt
+  - evidence/screenshots/alert-5xx-incident-chart.png
+  - evidence/screenshots/alert-5xx-slack-open-closed.png
+  - evidence/screenshots/alert-downtime-incident-chart.png
+  - evidence/screenshots/alert-downtime-slack-open-closed.png
+  - evidence/screenshots/alert-latency-incident-chart.png
+  - evidence/screenshots/alert-latency-slack-open-closed.png
+- Why: Prove each alert reaches the team and clears by itself
+- Undo: Delete the alert screenshots. The fault test flag was already removed from Cloud Run and ingress is back to all.

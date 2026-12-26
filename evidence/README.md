@@ -85,4 +85,17 @@ Click any file name to open the screenshot. The first word of each file name tel
 | [stepC-pipeline-green-deployment.png](screenshots/stepC-pipeline-green-deployment.png) | Successful run with the deployment record: commit f08c4bc, image tagged with the same commit, service URL | Every release traces back to its exact code | C07, C15, C16 |
 | [stepC-cloudrun-own-image.png](screenshots/stepC-cloudrun-own-image.png) | Revision 00002 takes 100 percent of traffic and runs the image from Artifact Registry | The real app replaced the placeholder image | C07, C16 |
 
-Step D adds the alert test screenshots and the after screenshots for F1, F2, F3 and F5. Step E adds the restore test.
+### Step D: alert tests
+
+Each alert was set off on purpose with the app's test-only fault routes, which are off by default and switched on only for the test.
+
+| File | What it shows | Why it matters | Links to |
+|---|---|---|---|
+| [alert-5xx-slack-open-closed.png](screenshots/alert-5xx-slack-open-closed.png) | Slack: secure-api 5xx errors opened at 8:47 PM (33 errors per minute against a threshold of 1), then closed at 8:53 PM when errors returned to 0 | The error alert reaches the team and clears by itself when the problem stops | C12 |
+| [alert-5xx-incident-chart.png](screenshots/alert-5xx-incident-chart.png) | Incident page: errors rise to about 34 per minute, the alert fires, then drops back under the threshold. Duration 5 minutes 56 seconds | Shows the alert followed the real error rate, not a manual trigger | C12 |
+| [alert-latency-slack-open-closed.png](screenshots/alert-latency-slack-open-closed.png) | Slack: secure-api high latency opened at 10:21 PM (p95 3,025.786 ms against a threshold of 1,000 ms), then closed at 10:25 PM back at 9.5 ms | The slow-response alert reaches the team and clears when speed returns to normal | C12 |
+| [alert-latency-incident-chart.png](screenshots/alert-latency-incident-chart.png) | Incident page: p95 latency jumps from near 0 to about 3 seconds, above the 1-second threshold line, then drops back | Shows the alert followed real response times | C12 |
+| [alert-downtime-slack-open-closed.png](screenshots/alert-downtime-slack-open-closed.png) | Slack: secure-api is down opened at 9:23 AM when the uptime check started failing, then closed at 9:29 AM when it returned to normal | The outage alert reaches the team and clears when the service is back | C12 |
+| [alert-downtime-incident-chart.png](screenshots/alert-downtime-incident-chart.png) | Incident page: failing checks rise from 0 to 6, meaning all 6 checker regions could not reach the API, then fall back to 0. Duration 6 minutes 1 second | Shows the outage was seen from every region, not one flaky checker | C12 |
+
+Step D also adds the after screenshots for F1, F2, F3 and F5. Step E adds the restore test.
