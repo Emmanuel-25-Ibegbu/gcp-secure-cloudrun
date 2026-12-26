@@ -113,4 +113,12 @@ These match the before- screenshots. The firewall rules were backed up to before
 
 IAM Recommender was enabled and run (after/iam-recommender.txt). It returned no recommendations, because it needs about 90 days of usage history and the project was 8 days old.
 
-Step E adds the restore test.
+### Step E: restore test
+
+Full write-up with timing in [docs/restore-test.md](../docs/restore-test.md).
+
+| File | What it shows | Why it matters | Links to |
+|---|---|---|---|
+| [restore-audit-log.png](screenshots/restore-audit-log.png) | Logs Explorer, filtered to ledger-test.csv: upload (create, 12:26), delete (12:27), restore (create, 12:31) and the verifying downloads (get), all by the operator account. The red rows are lookups that found no file, before the upload and just before the restore | Every step of the recovery is recorded in Cloud Audit Logs with who and when | C09, C14 |
+
+Text proof for the same test is in after/restore-timing.txt, after/restore-hash-original.txt, after/restore-hash-restored.txt and after/restore-audit-log.txt.

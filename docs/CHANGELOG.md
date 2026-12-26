@@ -339,3 +339,15 @@ Every change: what was done, why, and how to undo it.
   - evidence/screenshots/after-vpc-networks.png
 - Why: Close the misconfigurations found in the baseline review
 - Undo: Recreate firewall rules from evidence/before/rule-*.json. Restore service accounts within 30 days with gcloud iam service-accounts undelete. Deleted keys stay deleted by design.
+
+## 2026-12-26 13:56 | test: restore test with timing, hashes, and audit log proof
+- Files changed:
+  - docs/restore-test.md
+  - evidence/README.md
+  - evidence/after/restore-audit-log.txt
+  - evidence/after/restore-hash-original.txt
+  - evidence/after/restore-hash-restored.txt
+  - evidence/after/restore-timing.txt
+  - evidence/screenshots/restore-audit-log.png
+- Why: Prove deleted data can be recovered and how fast
+- Undo: Delete the test file from the bucket. No other change.
