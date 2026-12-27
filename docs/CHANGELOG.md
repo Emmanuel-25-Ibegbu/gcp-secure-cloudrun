@@ -365,3 +365,14 @@ Every change: what was done, why, and how to undo it.
   - scripts/checkpoints.txt
 - Why: Hand over everything a reviewer needs, and keep the pipeline on supported action versions
 - Undo: Revert this commit with git revert. No cloud change.
+
+## 2026-12-28 00:18 | docs: SOC 2 readiness mapping, enterprise partner story in README, SOC 2 criteria on every control and finding
+- Files changed:
+  - README.md
+  - docs/evidence-pack.md
+  - docs/findings.md
+  - evidence/README.md
+  - scripts/checkpoints.txt
+  - docs/soc2-readiness.md
+- Why: Show the partner's security team and a future SOC 2 auditor which criteria each control meets, with proof
+- Undo: Revert this commit with git revert. No cloud change.

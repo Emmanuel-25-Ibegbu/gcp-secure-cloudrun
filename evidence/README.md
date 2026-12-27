@@ -1,6 +1,6 @@
 # Evidence
 
-Proof for the controls in [docs/evidence-pack.md](../docs/evidence-pack.md) and the findings in [docs/findings.md](../docs/findings.md).
+Proof for the controls in [docs/evidence-pack.md](../docs/evidence-pack.md) and the findings in [docs/findings.md](../docs/findings.md). The SOC 2 criteria each control supports are in [docs/soc2-readiness.md](../docs/soc2-readiness.md).
 
 Project: secure-api-lab-30797, region us-central1. Values shown in the evidence and screenshots are non-production test values.
 
@@ -36,7 +36,7 @@ Click any file name to open the screenshot. The first word of each file name tel
 | [before-iam.png](screenshots/before-iam.png) | ci-deployer and the default compute account both hold Editor on the project | One leaked identity could change almost anything | F2, F5 |
 | [before-sa-key.png](screenshots/before-sa-key.png) | ci-deployer has an active user-managed key that never expires | A downloaded key works forever if it leaks | F3 |
 | [before-cloudrun-secret.png](screenshots/before-cloudrun-secret.png) | core-api shows PSP_SECRET_KEY and its value in plain text | Anyone with view access to the service can read the secret | F4 |
-| [before-log-buckets.png](screenshots/before-log-buckets.png) | Only _Default (30 days) and _Required (400 days, admin activity only) | No bucket keeps security logs for the 180 days the brief requires | F6 |
+| [before-log-buckets.png](screenshots/before-log-buckets.png) | Only _Default (30 days) and _Required (400 days, admin activity only) | No bucket keeps security logs for the 180 days the partner's security review asks for | F6 |
 
 ### Foundation and guardrails
 
@@ -59,7 +59,7 @@ Click any file name to open the screenshot. The first word of each file name tel
 | [stepA-secret-permissions.png](screenshots/stepA-secret-permissions.png) | api-runtime is the only direct Secret Accessor on psp-secret-key. Editor grants still inherited at this point | Only the app can read the secret. The inherited Editor grants are removed in Step D | C08, F2, F5 |
 | [stepA-data-bucket-config.png](screenshots/stepA-data-bucket-config.png) | secure-api-lab-30797-app-data: uniform access, not public, soft delete 7 days, versioning on | Deleted or overwritten files can be recovered | C14 |
 | [stepA-audit-logs-data-access.png](screenshots/stepA-audit-logs-data-access.png) | Admin read, Data read and Data write on for Storage, IAM, Secret Manager and STS | Every read of a secret, file or login token is recorded | C09 |
-| [after-security-log-bucket-180d.png](screenshots/after-security-log-bucket-180d.png) | security-logs-180d with 180 days retention | Security logs are kept as long as the brief requires | C11, F6 |
+| [after-security-log-bucket-180d.png](screenshots/after-security-log-bucket-180d.png) | security-logs-180d with 180 days retention | Security logs are kept as long as the partner's security review asks for | C11, F6 |
 | [stepA-log-sink.png](screenshots/stepA-log-sink.png) | Sink security-logs-to-180d sends audit, VPC flow and firewall logs to that bucket, with data already flowing | The right logs actually reach the 180-day bucket | C10, C11, F6 |
 
 ### Step B: Cloud Run and alerts
