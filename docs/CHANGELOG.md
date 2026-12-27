@@ -376,3 +376,10 @@ Every change: what was done, why, and how to undo it.
   - docs/soc2-readiness.md
 - Why: Show the partner's security team and a future SOC 2 auditor which criteria each control meets, with proof
 - Undo: Revert this commit with git revert. No cloud change.
+
+## 2026-12-28 00:34 | docs: SOC 2 readiness mapping, enterprise partner story in README, SOC 2 criteria on every control and finding, safer secret rotation command
+- Files changed:
+  - docs/runbook.md
+  - scripts/checkpoints.txt
+- Why: Show the partner's security team and a future SOC 2 auditor which criteria each control meets, with proof
+- Undo: Revert this commit with git revert. No cloud change.

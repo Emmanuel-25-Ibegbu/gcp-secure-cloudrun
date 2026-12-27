@@ -11,10 +11,13 @@ gcloud run services update-traffic secure-api --region us-central1 --to-revision
 Back to normal: push a fix, or run update-traffic with --to-latest.
 
 ## Rotate the PSP secret key
+read -rs asks for the new value without showing it or saving it in shell history:
 ```bash
-printf "NEW_VALUE" | gcloud secrets versions add psp-secret-key --data-file=-
+read -rs NEW_VALUE
+printf "%s" "$NEW_VALUE" | gcloud secrets versions add psp-secret-key --data-file=-
+unset NEW_VALUE
 ```
-Run the deploy workflow so a new revision picks up "latest". Check /api/v1/status. Then disable the old version:
+Run the deploy workflow so a new revision picks up the new version, because running instances keep the value they started with. Check /api/v1/status, then disable the old version. Wait until the app is confirmed working, so you can switch back if the new value is wrong:
 ```bash
 gcloud secrets versions list psp-secret-key
 gcloud secrets versions disable OLD_VERSION --secret psp-secret-key
