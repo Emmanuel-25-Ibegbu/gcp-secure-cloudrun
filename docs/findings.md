@@ -1,8 +1,8 @@
 # Misconfiguration review
 
-Baseline review date: 2026-12-18. Project: secure-api-lab-30797, region us-central1.
+Baseline review date: 2026-12-18. Project: PROJECT_ID, region us-central1.
 
-Values shown in the evidence and screenshots are non-production test values.
+Secret values shown in the evidence are placeholders, and real secret values were never captured. The project ID and account email are replaced with PROJECT_ID and OWNER_EMAIL.
 
 This review was run to answer an enterprise partner's security review. Each finding is tagged with the SOC 2 criteria it breaks, so the fix doubles as SOC 2 evidence. The full mapping is in [soc2-readiness.md](soc2-readiness.md).
 
@@ -25,7 +25,7 @@ Remediation completed on 2026-12-26. All six findings are closed. Each after fil
 |---|---|---|
 | Turn on Artifact Registry vulnerability scanning | Flags known vulnerabilities in images. Costs about $0.26 per image, so it was left off for now | Low |
 | Write the core SOC 2 policies (access, change, incident, backup) | Auditors test controls against written policy. The runbook and change log are a strong base | Medium |
-| Re-run IAM Recommender after 90 days | It needs about 90 days of usage history to suggest role cuts. The project was 8 days old at review time | Low |
+| Re-run IAM Recommender after 90 days | It needs about 90 days of usage history before it can suggest role cuts | Low |
 | Add a staging project | Test releases before production with the same Terraform and pipeline | Medium |
 | Put Cloud Armor in front of secure-api | Adds rate limiting and web attack filtering for the public API. Needs a load balancer | Medium |
 | Add alert documentation and severity | Each alert policy can carry a short runbook link and a severity, so on-call knows what to do first | Low |

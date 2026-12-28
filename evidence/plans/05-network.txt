@@ -18,7 +18,7 @@ Terraform will perform the following actions:
       + name               = "deny-all-egress"
       + network            = "secure-vpc"
       + priority           = 65000
-      + project            = "secure-api-lab-30797"
+      + project            = "PROJECT_ID"
       + self_link          = (known after apply)
 
       + deny {
@@ -42,7 +42,7 @@ Terraform will perform the following actions:
       + name               = "deny-all-ingress"
       + network            = "secure-vpc"
       + priority           = 65000
-      + project            = "secure-api-lab-30797"
+      + project            = "PROJECT_ID"
       + self_link          = (known after apply)
       + source_ranges      = [
           + "0.0.0.0/0",
@@ -75,7 +75,7 @@ Terraform will perform the following actions:
       + network_firewall_policy_enforcement_order = "AFTER_CLASSIC_FIREWALL"
       + network_id                                = (known after apply)
       + numeric_id                                = (known after apply)
-      + project                                   = "secure-api-lab-30797"
+      + project                                   = "PROJECT_ID"
       + routing_mode                              = "REGIONAL"
       + self_link                                 = (known after apply)
     }
@@ -97,7 +97,7 @@ Terraform will perform the following actions:
       + network                          = (known after apply)
       + private_ip_google_access         = true
       + private_ipv6_google_access       = (known after apply)
-      + project                          = "secure-api-lab-30797"
+      + project                          = "PROJECT_ID"
       + purpose                          = (known after apply)
       + region                           = "us-central1"
       + self_link                        = (known after apply)
@@ -121,7 +121,7 @@ Terraform will perform the following actions:
       + deletion_policy = "DELETE"
       + etag            = (known after apply)
       + id              = (known after apply)
-      + project         = "secure-api-lab-30797"
+      + project         = "PROJECT_ID"
       + update_time     = (known after apply)
       + version         = (known after apply)
 
@@ -136,7 +136,7 @@ Terraform will perform the following actions:
       + deletion_policy = "DELETE"
       + etag            = (known after apply)
       + id              = (known after apply)
-      + project         = "secure-api-lab-30797"
+      + project         = "PROJECT_ID"
       + update_time     = (known after apply)
       + version         = (known after apply)
 
@@ -154,7 +154,7 @@ Terraform will perform the following actions:
       + deletion_policy    = "DELETE"
       + disable_on_destroy = false
       + id                 = (known after apply)
-      + project            = "secure-api-lab-30797"
+      + project            = "PROJECT_ID"
       + service            = "orgpolicy.googleapis.com"
     }
 

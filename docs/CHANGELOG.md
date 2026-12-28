@@ -35,7 +35,7 @@ Every change: what was done, why, and how to undo it.
   - terraform/firewall.tf
   - terraform/network.tf
   - terraform/org-policy.tf
-- Why: Network isolation and guardrail code ready for when the GCP trial is active
+- Why: Network isolation and guardrail code ready to apply once billing is set up
 - Undo: git revert this commit. No cloud change.
 
 ## 2026-11-14 16:11 | feat(iam): service accounts, keyless GitHub login, outputs (not applied yet)
@@ -43,7 +43,7 @@ Every change: what was done, why, and how to undo it.
   - terraform/iam.tf
   - terraform/outputs.tf
   - terraform/wif.tf
-- Why: Least-privilege identities and keyless CI/CD code ready for when the GCP trial is active
+- Why: Least-privilege identities and keyless CI/CD code ready to apply once billing is set up
 - Undo: git revert this commit. No cloud change.
 
 ## 2026-11-14 16:31 | feat: Artifact Registry, Secret Manager secret, versioned data bucket, not applied yet
@@ -166,7 +166,7 @@ Every change: what was done, why, and how to undo it.
   - evidence/screenshots/state-bucket.png
   - terraform/staged/
 - Why: Infrastructure is code, reviewed and repeatable
-- Undo: Run terraform destroy. Delete the state bucket with gcloud storage rm -r gs://secure-api-lab-30797-tfstate. APIs stay on by design.
+- Undo: Run terraform destroy. Delete the state bucket with gcloud storage rm -r gs://PROJECT_ID-tfstate. APIs stay on by design.
 
 ## 2026-12-20 01:44 | feat(network): org guardrails, custom VPC, subnet with flow logs, deny-by-default firewall
 - Files changed:
@@ -383,3 +383,47 @@ Every change: what was done, why, and how to undo it.
   - scripts/checkpoints.txt
 - Why: Show the partner's security team and a future SOC 2 auditor which criteria each control meets, with proof
 - Undo: Revert this commit with git revert. No cloud change.
+
+## 2026-12-28 20:30 | docs: redact project ID and owner email from docs and evidence, move state bucket name to a local backend file, clearer wording on test data
+- Files changed:
+  - .gitignore
+  - README.md
+  - docs/CHANGELOG.md
+  - docs/evidence-pack.md
+  - docs/findings.md
+  - docs/restore-test.md
+  - evidence/README.md
+  - evidence/after/00-run-info.txt
+  - evidence/after/06-iam-policy.json
+  - evidence/after/07-broad-roles.txt
+  - evidence/after/08-service-accounts.txt
+  - evidence/after/09-user-managed-keys.txt
+  - evidence/after/10-cloudrun-env-sources.txt
+  - evidence/after/11-buckets.txt
+  - evidence/after/13-log-sinks.txt
+  - evidence/after/artifact-images.txt
+  - evidence/after/restore-audit-log.txt
+  - evidence/after/restore-timing.txt
+  - evidence/before/00-run-info.txt
+  - evidence/before/06-iam-policy.json
+  - evidence/before/07-broad-roles.txt
+  - evidence/before/08-service-accounts.txt
+  - evidence/before/09-user-managed-keys.txt
+  - evidence/before/13-log-sinks.txt
+  - evidence/before/rule-default-allow-icmp.json
+  - evidence/before/rule-default-allow-internal.json
+  - evidence/before/rule-default-allow-rdp.json
+  - evidence/before/rule-default-allow-ssh.json
+  - evidence/plans/04-foundation.txt
+  - evidence/plans/05-network.txt
+  - evidence/plans/06-stepA-retry-outputs.txt
+  - evidence/plans/06-stepA.txt
+  - evidence/plans/07-stepB-outputs.txt
+  - evidence/plans/07-stepB.txt
+  - evidence/plans/08-stepC-wif-fix-outputs.txt
+  - evidence/plans/08-stepC-wif-fix.txt
+  - scripts/checkpoints.txt
+  - terraform/providers.tf
+  - terraform/backend.hcl.example
+- Why: Keep account details out of the public repo while the proof stays the same
+- Undo: Revert this commit with git revert. Then put the bucket name back in terraform/providers.tf and run terraform init again.

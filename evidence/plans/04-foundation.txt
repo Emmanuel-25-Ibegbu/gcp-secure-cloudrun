@@ -10,7 +10,7 @@ Terraform will perform the following actions:
       + deletion_policy    = "DELETE"
       + disable_on_destroy = false
       + id                 = (known after apply)
-      + project            = "secure-api-lab-30797"
+      + project            = "PROJECT_ID"
       + service            = "artifactregistry.googleapis.com"
     }
 
@@ -19,7 +19,7 @@ Terraform will perform the following actions:
       + deletion_policy    = "DELETE"
       + disable_on_destroy = false
       + id                 = (known after apply)
-      + project            = "secure-api-lab-30797"
+      + project            = "PROJECT_ID"
       + service            = "cloudresourcemanager.googleapis.com"
     }
 
@@ -28,7 +28,7 @@ Terraform will perform the following actions:
       + deletion_policy    = "DELETE"
       + disable_on_destroy = false
       + id                 = (known after apply)
-      + project            = "secure-api-lab-30797"
+      + project            = "PROJECT_ID"
       + service            = "compute.googleapis.com"
     }
 
@@ -37,7 +37,7 @@ Terraform will perform the following actions:
       + deletion_policy    = "DELETE"
       + disable_on_destroy = false
       + id                 = (known after apply)
-      + project            = "secure-api-lab-30797"
+      + project            = "PROJECT_ID"
       + service            = "iam.googleapis.com"
     }
 
@@ -46,7 +46,7 @@ Terraform will perform the following actions:
       + deletion_policy    = "DELETE"
       + disable_on_destroy = false
       + id                 = (known after apply)
-      + project            = "secure-api-lab-30797"
+      + project            = "PROJECT_ID"
       + service            = "iamcredentials.googleapis.com"
     }
 
@@ -55,7 +55,7 @@ Terraform will perform the following actions:
       + deletion_policy    = "DELETE"
       + disable_on_destroy = false
       + id                 = (known after apply)
-      + project            = "secure-api-lab-30797"
+      + project            = "PROJECT_ID"
       + service            = "logging.googleapis.com"
     }
 
@@ -64,7 +64,7 @@ Terraform will perform the following actions:
       + deletion_policy    = "DELETE"
       + disable_on_destroy = false
       + id                 = (known after apply)
-      + project            = "secure-api-lab-30797"
+      + project            = "PROJECT_ID"
       + service            = "monitoring.googleapis.com"
     }
 
@@ -73,7 +73,7 @@ Terraform will perform the following actions:
       + deletion_policy    = "DELETE"
       + disable_on_destroy = false
       + id                 = (known after apply)
-      + project            = "secure-api-lab-30797"
+      + project            = "PROJECT_ID"
       + service            = "run.googleapis.com"
     }
 
@@ -82,7 +82,7 @@ Terraform will perform the following actions:
       + deletion_policy    = "DELETE"
       + disable_on_destroy = false
       + id                 = (known after apply)
-      + project            = "secure-api-lab-30797"
+      + project            = "PROJECT_ID"
       + service            = "secretmanager.googleapis.com"
     }
 
@@ -91,7 +91,7 @@ Terraform will perform the following actions:
       + deletion_policy    = "DELETE"
       + disable_on_destroy = false
       + id                 = (known after apply)
-      + project            = "secure-api-lab-30797"
+      + project            = "PROJECT_ID"
       + service            = "storage.googleapis.com"
     }
 
@@ -100,7 +100,7 @@ Terraform will perform the following actions:
       + deletion_policy    = "DELETE"
       + disable_on_destroy = false
       + id                 = (known after apply)
-      + project            = "secure-api-lab-30797"
+      + project            = "PROJECT_ID"
       + service            = "sts.googleapis.com"
     }
 

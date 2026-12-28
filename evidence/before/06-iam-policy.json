@@ -21,13 +21,13 @@
     {
       "members": [
         "serviceAccount:667089405913-compute@developer.gserviceaccount.com",
-        "serviceAccount:ci-deployer@secure-api-lab-30797.iam.gserviceaccount.com"
+        "serviceAccount:ci-deployer@PROJECT_ID.iam.gserviceaccount.com"
       ],
       "role": "roles/editor"
     },
     {
       "members": [
-        "user:emmanuelibegbu25@gmail.com"
+        "user:OWNER_EMAIL"
       ],
       "role": "roles/owner"
     },

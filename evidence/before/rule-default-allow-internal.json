@@ -26,9 +26,9 @@
     "enable": false
   },
   "name": "default-allow-internal",
-  "network": "https://www.googleapis.com/compute/v1/projects/secure-api-lab-30797/global/networks/default",
+  "network": "https://www.googleapis.com/compute/v1/projects/PROJECT_ID/global/networks/default",
   "priority": 65534,
-  "selfLink": "https://www.googleapis.com/compute/v1/projects/secure-api-lab-30797/global/firewalls/default-allow-internal",
+  "selfLink": "https://www.googleapis.com/compute/v1/projects/PROJECT_ID/global/firewalls/default-allow-internal",
   "sourceRanges": [
     "10.128.0.0/9"
   ]

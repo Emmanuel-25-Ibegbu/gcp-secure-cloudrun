@@ -2,7 +2,7 @@
 
 Proof for the controls in [docs/evidence-pack.md](../docs/evidence-pack.md) and the findings in [docs/findings.md](../docs/findings.md). The SOC 2 criteria each control supports are in [docs/soc2-readiness.md](../docs/soc2-readiness.md).
 
-Project: secure-api-lab-30797, region us-central1. Values shown in the evidence and screenshots are non-production test values.
+Project: PROJECT_ID, region us-central1. Secret values shown in the evidence are placeholders, and real secret values were never captured. The project ID and account email are replaced with PROJECT_ID and OWNER_EMAIL.
 
 ## Folders
 
@@ -57,7 +57,7 @@ Click any file name to open the screenshot. The first word of each file name tel
 | [stepA-wif-provider-condition.png](screenshots/stepA-wif-provider-condition.png) | WIF provider rule: only repo Emmanuel-25-Ibegbu/gcp-secure-cloudrun on refs/heads/main | GitHub can log in only from this repo and branch | C07 |
 | [stepA-registry-immutable.png](screenshots/stepA-registry-immutable.png) | Artifact Registry repo secure-api, Docker, immutable tags True | A released image tag cannot be replaced | C16 |
 | [stepA-secret-permissions.png](screenshots/stepA-secret-permissions.png) | api-runtime is the only direct Secret Accessor on psp-secret-key. Editor grants still inherited at this point | Only the app can read the secret. The inherited Editor grants are removed in Step D | C08, F2, F5 |
-| [stepA-data-bucket-config.png](screenshots/stepA-data-bucket-config.png) | secure-api-lab-30797-app-data: uniform access, not public, soft delete 7 days, versioning on | Deleted or overwritten files can be recovered | C14 |
+| [stepA-data-bucket-config.png](screenshots/stepA-data-bucket-config.png) | PROJECT_ID-app-data: uniform access, not public, soft delete 7 days, versioning on | Deleted or overwritten files can be recovered | C14 |
 | [stepA-audit-logs-data-access.png](screenshots/stepA-audit-logs-data-access.png) | Admin read, Data read and Data write on for Storage, IAM, Secret Manager and STS | Every read of a secret, file or login token is recorded | C09 |
 | [after-security-log-bucket-180d.png](screenshots/after-security-log-bucket-180d.png) | security-logs-180d with 180 days retention | Security logs are kept as long as the partner's security review asks for | C11, F6 |
 | [stepA-log-sink.png](screenshots/stepA-log-sink.png) | Sink security-logs-to-180d sends audit, VPC flow and firewall logs to that bucket, with data already flowing | The right logs actually reach the 180-day bucket | C10, C11, F6 |
@@ -111,7 +111,7 @@ These match the before- screenshots. The firewall rules were backed up to before
 | [after-secret-permissions.png](screenshots/after-secret-permissions.png) | psp-secret-key: only api-runtime (Secret Accessor) and the project owner. The inherited Editor entries are gone | Compare with stepA-secret-permissions.png. Only the app can read the secret | F2, F4, F5, C08 |
 | [after-cloudrun-services.png](screenshots/after-cloudrun-services.png) | Only secure-api is running. core-api with the plain-text secret is deleted | The service that exposed the secret no longer exists | F4 |
 
-IAM Recommender was enabled and run (after/iam-recommender.txt). It returned no recommendations, because it needs about 90 days of usage history and the project was 8 days old.
+IAM Recommender was enabled and run (after/iam-recommender.txt). It returned no recommendations, because it needs about 90 days of usage history. It should be re-run after 90 days of normal traffic.
 
 ### Step E: restore test
 

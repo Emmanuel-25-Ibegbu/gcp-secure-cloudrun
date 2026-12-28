@@ -71,7 +71,7 @@ This project covers the cloud side of SOC 2, the technical controls and their ev
 
 ## How it was built
 
-1. Built an insecure baseline and ran the audit script to capture the "before" state.
+1. Ran the audit script on the insecure starting setup to capture the "before" state.
 2. Wrote the foundation in Terraform: remote state, providers, enabled APIs.
 3. Moved the project into a GCP Organization, added org policies, the custom VPC, flow logs, and deny-by-default firewall.
 4. Added per-job service accounts, Workload Identity Federation, Artifact Registry, Secret Manager, a versioned data bucket, Data Access audit logs and the 180-day log bucket.
@@ -104,9 +104,9 @@ Every step was committed to Git with a change log entry and undo steps. Problems
 ## Quick start
 
 1. Run `gcloud auth login` and `gcloud auth application-default login`
-2. Create the state bucket: `gcloud storage buckets create gs://PROJECT_ID-tfstate --location=REGION --uniform-bucket-level-access --public-access-prevention`, then turn on versioning with `gcloud storage buckets update gs://PROJECT_ID-tfstate --versioning`. Put the bucket name in terraform/providers.tf
+2. Create the state bucket: `gcloud storage buckets create gs://PROJECT_ID-tfstate --location=REGION --uniform-bucket-level-access --public-access-prevention`, then turn on versioning with `gcloud storage buckets update gs://PROJECT_ID-tfstate --versioning`. Copy terraform/backend.hcl.example to terraform/backend.hcl and put the bucket name in it. backend.hcl stays out of Git
 3. Run `cp terraform/terraform.tfvars.example terraform/terraform.tfvars` and fill it in
-4. Run `cd terraform && terraform init && terraform apply`
+4. Run `cd terraform && terraform init -backend-config=backend.hcl && terraform apply`
 5. Add the secret value outside Terraform: `gcloud secrets versions add psp-secret-key --data-file=-`
 6. Set the four GitHub Actions variables from `terraform output`
 7. Push to main to deploy

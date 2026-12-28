@@ -8,8 +8,9 @@ terraform {
     }
   }
 
+  # The state bucket name is set in backend.hcl, which stays out of Git.
+  # Run: terraform init -backend-config=backend.hcl
   backend "gcs" {
-    bucket = "secure-api-lab-30797-tfstate"
     prefix = "secure-api"
   }
 }

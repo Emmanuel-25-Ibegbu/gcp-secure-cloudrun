@@ -29,7 +29,7 @@ Terraform will perform the following actions:
       + location                = "us-central1"
       + name                    = "secure-api"
       + observed_generation     = (known after apply)
-      + project                 = "secure-api-lab-30797"
+      + project                 = "PROJECT_ID"
       + reconciling             = (known after apply)
       + terminal_condition      = (known after apply)
       + terraform_labels        = {
@@ -45,7 +45,7 @@ Terraform will perform the following actions:
 
       + template {
           + max_instance_request_concurrency = (known after apply)
-          + service_account                  = "api-runtime@secure-api-lab-30797.iam.gserviceaccount.com"
+          + service_account                  = "api-runtime@PROJECT_ID.iam.gserviceaccount.com"
           + timeout                          = (known after apply)
 
           + containers {
@@ -54,7 +54,7 @@ Terraform will perform the following actions:
 
               + env {
                   + name  = "DATA_BUCKET"
-                  + value = "secure-api-lab-30797-app-data"
+                  + value = "PROJECT_ID-app-data"
                 }
               + env {
                   + name  = "PSP_SECRET_KEY"
@@ -87,8 +87,8 @@ Terraform will perform the following actions:
               + egress = "PRIVATE_RANGES_ONLY"
 
               + network_interfaces {
-                  + network    = "projects/secure-api-lab-30797/global/networks/secure-vpc"
-                  + subnetwork = "projects/secure-api-lab-30797/regions/us-central1/subnetworks/app-subnet"
+                  + network    = "projects/PROJECT_ID/global/networks/secure-vpc"
+                  + subnetwork = "projects/PROJECT_ID/regions/us-central1/subnetworks/app-subnet"
                 }
             }
         }
@@ -117,9 +117,9 @@ Terraform will perform the following actions:
       + id                    = (known after apply)
       + name                  = (known after apply)
       + notification_channels = [
-          + "projects/secure-api-lab-30797/notificationChannels/16727149320533595513",
+          + "projects/PROJECT_ID/notificationChannels/16727149320533595513",
         ]
-      + project               = "secure-api-lab-30797"
+      + project               = "PROJECT_ID"
 
       + conditions {
           + display_name = "More than 1 server error per minute"
@@ -154,9 +154,9 @@ Terraform will perform the following actions:
       + id                    = (known after apply)
       + name                  = (known after apply)
       + notification_channels = [
-          + "projects/secure-api-lab-30797/notificationChannels/16727149320533595513",
+          + "projects/PROJECT_ID/notificationChannels/16727149320533595513",
         ]
-      + project               = "secure-api-lab-30797"
+      + project               = "PROJECT_ID"
 
       + conditions {
           + display_name = "p95 latency above 1 second"
@@ -194,9 +194,9 @@ Terraform will perform the following actions:
       + id                    = (known after apply)
       + name                  = (known after apply)
       + notification_channels = [
-          + "projects/secure-api-lab-30797/notificationChannels/16727149320533595513",
+          + "projects/PROJECT_ID/notificationChannels/16727149320533595513",
         ]
-      + project               = "secure-api-lab-30797"
+      + project               = "PROJECT_ID"
 
       + conditions {
           + display_name = "Uptime check failing"
@@ -232,7 +232,7 @@ Terraform will perform the following actions:
       + id              = (known after apply)
       + name            = (known after apply)
       + period          = "60s"
-      + project         = "secure-api-lab-30797"
+      + project         = "PROJECT_ID"
       + timeout         = "10s"
       + uptime_check_id = (known after apply)
 

@@ -84,19 +84,19 @@
     },
     {
       "members": [
-        "serviceAccount:api-runtime@secure-api-lab-30797.iam.gserviceaccount.com"
+        "serviceAccount:api-runtime@PROJECT_ID.iam.gserviceaccount.com"
       ],
       "role": "roles/logging.logWriter"
     },
     {
       "members": [
-        "serviceAccount:api-runtime@secure-api-lab-30797.iam.gserviceaccount.com"
+        "serviceAccount:api-runtime@PROJECT_ID.iam.gserviceaccount.com"
       ],
       "role": "roles/monitoring.metricWriter"
     },
     {
       "members": [
-        "user:emmanuelibegbu25@gmail.com"
+        "user:OWNER_EMAIL"
       ],
       "role": "roles/owner"
     },
@@ -108,7 +108,7 @@
     },
     {
       "members": [
-        "serviceAccount:gh-deployer@secure-api-lab-30797.iam.gserviceaccount.com"
+        "serviceAccount:gh-deployer@PROJECT_ID.iam.gserviceaccount.com"
       ],
       "role": "roles/run.developer"
     },

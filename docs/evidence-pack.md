@@ -2,7 +2,7 @@
 
 Each control maps to the files and screenshots that prove it, and to the SOC 2 Trust Services Criteria it supports. The full SOC 2 mapping is in [soc2-readiness.md](soc2-readiness.md). Paths are relative to the repo root. Every screenshot is explained in [evidence/README.md](../evidence/README.md).
 
-Project: secure-api-lab-30797, region us-central1. Evidence collected 2026-12-18 to 2026-12-26.
+Project: PROJECT_ID, region us-central1. Evidence collected 2026-12-18 to 2026-12-26.
 
 | ID | Control | SOC 2 | How it is implemented | Proof |
 |---|---|---|---|---|
@@ -27,6 +27,6 @@ Project: secure-api-lab-30797, region us-central1. Evidence collected 2026-12-18
 ## Notes for reviewers
 
 - secure-api allows unauthenticated calls (allUsers has run.invoker). This is on purpose: it is a public customer API. The console shows a warning for this.
-- IAM Recommender was run (evidence/after/iam-recommender.txt) and returned nothing. It needs about 90 days of usage history, and the project was 8 days old.
+- IAM Recommender was run (evidence/after/iam-recommender.txt) and returned nothing. It needs about 90 days of usage history, so it should be re-run after 90 days of normal traffic.
 - This pack supports SOC 2 readiness for the cloud controls. It is not a SOC 2 report or certification.
-- Values shown in the evidence and screenshots are non-production test values.
+- Secret values shown in the evidence are placeholders, and real secret values were never captured. The project ID and account email are replaced with PROJECT_ID and OWNER_EMAIL.

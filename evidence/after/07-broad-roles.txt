@@ -1,2 +1,2 @@
 ROLE         MEMBERS
-roles/owner  user:emmanuelibegbu25@gmail.com
+roles/owner  user:OWNER_EMAIL

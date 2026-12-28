@@ -4,6 +4,7 @@
 *.tfstate.*
 *.tfvars
 !terraform.tfvars.example
+backend.hcl
 tfplan
 crash.log
 

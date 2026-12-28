@@ -2,8 +2,8 @@
 
 Date: 2026-12-26
 Operator: Emmanuel Ibegbu
-Bucket: secure-api-lab-30797-app-data (versioning on, soft delete 7 days, lifecycle keeps 5 old versions)
-Test file: ledgers/ledger-test.csv, a small fake ledger with made-up transactions
+Bucket: PROJECT_ID-app-data (versioning on, soft delete 7 days, lifecycle keeps 5 old versions)
+Test file: ledgers/ledger-test.csv, a small test ledger with sample transactions
 
 ## Goal
 
@@ -12,7 +12,7 @@ Prove that a file deleted by mistake can be recovered, show the exact steps, and
 ## Steps
 
 1. Created ledger-test.csv and saved its SHA-256 fingerprint: a1853a2ab6b2ab25d6c668623d128ea45db0ebc3f1ad37d9ef961f2c9bd8e8d4
-2. Uploaded it to gs://secure-api-lab-30797-app-data/ledgers/ledger-test.csv.
+2. Uploaded it to gs://PROJECT_ID-app-data/ledgers/ledger-test.csv.
 3. T0: deleted the file with gcloud storage rm. A normal listing then returned "One or more URLs matched no objects", so the file looked gone.
 4. Listed all versions with gcloud storage ls -a and found the hidden noncurrent version, generation 1798284379399016.
 5. T1: copied that generation back to the live name with gcloud storage cp.

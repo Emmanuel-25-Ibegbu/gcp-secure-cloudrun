@@ -9,7 +9,7 @@ Terraform will perform the following actions:
   # google_iam_workload_identity_pool_provider.github will be updated in-place
   ~ resource "google_iam_workload_identity_pool_provider" "github" {
       ~ attribute_condition                = "assertion.repository == \"Emmanuel-25Ibegbu/gcp-secure-cloudrun\" && assertion.ref == \"refs/heads/main\"" -> "assertion.repository == \"Emmanuel-25-Ibegbu/gcp-secure-cloudrun\" && assertion.ref == \"refs/heads/main\""
-        id                                 = "projects/secure-api-lab-30797/locations/global/workloadIdentityPools/github-pool/providers/github-provider"
+        id                                 = "projects/PROJECT_ID/locations/global/workloadIdentityPools/github-pool/providers/github-provider"
         name                               = "projects/667089405913/locations/global/workloadIdentityPools/github-pool/providers/github-provider"
         # (9 unchanged attributes hidden)
 
@@ -19,7 +19,7 @@ Terraform will perform the following actions:
   # google_service_account_iam_member.deployer_wif must be replaced
 -/+ resource "google_service_account_iam_member" "deployer_wif" {
       ~ etag               = "BwZjBscueOw=" -> (known after apply)
-      ~ id                 = "projects/secure-api-lab-30797/serviceAccounts/gh-deployer@secure-api-lab-30797.iam.gserviceaccount.com/roles/iam.workloadIdentityUser/principalSet://iam.googleapis.com/projects/667089405913/locations/global/workloadIdentityPools/github-pool/attribute.repository/Emmanuel-25Ibegbu/gcp-secure-cloudrun" -> (known after apply)
+      ~ id                 = "projects/PROJECT_ID/serviceAccounts/gh-deployer@PROJECT_ID.iam.gserviceaccount.com/roles/iam.workloadIdentityUser/principalSet://iam.googleapis.com/projects/667089405913/locations/global/workloadIdentityPools/github-pool/attribute.repository/Emmanuel-25Ibegbu/gcp-secure-cloudrun" -> (known after apply)
       ~ member             = "principalSet://iam.googleapis.com/projects/667089405913/locations/global/workloadIdentityPools/github-pool/attribute.repository/Emmanuel-25Ibegbu/gcp-secure-cloudrun" -> "principalSet://iam.googleapis.com/projects/667089405913/locations/global/workloadIdentityPools/github-pool/attribute.repository/Emmanuel-25-Ibegbu/gcp-secure-cloudrun" # forces replacement
         # (2 unchanged attributes hidden)
     }
